@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>TechLingo Hacker Game</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+body {
+    font-family: 'Share Tech Mono', monospace;
+    background: #020617;
+    color: #22c55e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: #020617;
+    border: 2px solid #22c55e;
+    padding: 20px;
+    width: 360px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 20px #22c55e;
+}
+
+h1 {
+    color: #22c55e;
+    height: 40px;
+}
+
+.level {
+    margin: 10px 0;
+}
+
+button {
+    background: black;
+    color: #22c55e;
+    border: 1px solid #22c55e;
+    padding: 10px;
+    margin: 6px 0;
+    width: 100%;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+button:hover {
+    background: #22c55e;
+    color: black;
+}
+
+#cat {
+    font-size: 50px;
+    margin: 10px;
+    animation: typing 1s infinite alternate;
+}
+
+@keyframes typing {
+    from { transform: translateY(0); }
+    to { transform: translateY(-5px); }
+}
+
+.hidden {
+    display: none;
+}
+
+.lives {
+    color: red;
+    margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="title"></h1>
+
+    <div id="cat">🐱‍💻</div>
+
+    <div class="lives" id="lives"></div>
+    <div class="level" id="level"></div>
+
+    <h3 id="question"></h3>
+    <div id="answers"></div>
+
+    <h2 id="message"></h2>
+</div>
+
+<!-- SONIDOS -->
+<audio id="correctSound">
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_6d2c07a4c3.mp3">
+</audio>
+
+<audio id="wrongSound">
+  <source src="https://cdn.pixabay.com/audio/2022/03/10/audio_1c42bda9a2.mp3">
+</audio>
+
+<script>
+/* TITULO TYPING */
+const titleText = "TechLingo_Hacker";
+let i = 0;
+function typingTitle() {
+    if (i < titleText.length) {
+        document.getElementById("title").innerHTML += titleText.charAt(i);
+        i++;
+        setTimeout(typingTitle, 120);
+    }
+}
+typingTitle();
+
+/* JUEGO */
+const levels = [
+    {q:"Algorithm significa:", a:["Algoritmo","Servidor","Red"], c:0},
+    {q:"Software significa:", a:["Hardware","Software","Código"], c:1},
+    {q:"Database significa:", a:["Archivo","Base de datos","Sistema"], c:1},
+    {q:"Network significa:", a:["Red","Programa","Servidor"], c:0},
+    {q:"Server significa:", a:["Cliente","Servidor","Nube"], c:1},
+    {q:"Cloud Computing significa:", a:["Internet","Computación en la nube","Código"], c:1},
+    {q:"Operating System significa:", a:["Sistema operativo","Hardware","Programa"], c:0},
+    {q:"Debug significa:", a:["Guardar","Depurar","Ejecutar"], c:1},
+    {q:"Cybersecurity significa:", a:["Red","Software","Ciberseguridad"], c:2},
+    {q:"Artificial Intelligence significa:", a:["Algoritmo","Base de datos","Inteligencia artificial"], c:2}
+];
+
+let current = 0;
+let lives = 3;
+
+function loadLevel() {
+    document.getElementById("level").innerText = "Nivel " + (current + 1) + " / 10";
+    document.getElementById("lives").innerText = "❤️ Vidas: " + lives;
+    document.getElementById("question").innerText = levels[current].q;
+
+    const answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    levels[current].a.forEach((ans, i) => {
+        const btn = document.createElement("button");
+        btn.innerText = ans;
+        btn.onclick = () => checkAnswer(i);
+        answers.appendChild(btn);
+    });
+}
+
+function checkAnswer(i) {
+    if (i === levels[current].c) {
+        document.getElementById("correctSound").play();
+        current++;
+        if (current < levels.length) {
+            loadLevel();
+        } else {
+            endGame(true);
+        }
+    } else {
+        document.getElementById("wrongSound").play();
+        lives--;
+        if (lives <= 0) {
+            endGame(false);
+        } else {
+            alert("❌ Incorrecto. Te quedan " + lives + " vidas");
+            loadLevel();
+        }
+    }
+}
+
+function endGame(win) {
+    document.getElementById("answers").innerHTML = "";
+    document.getElementById("question").innerText = "";
+    document.getElementById("level").innerText = "";
+    document.getElementById("lives").innerText = "";
+
+    document.getElementById("message").innerText = win
+        ? "🎉 MISIÓN COMPLETADA, HACKER"
+        : "💀 GAME OVER";
+}
+
+loadLevel();
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>TechLingo Hacker Game</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+body {
+    font-family: 'Share Tech Mono', monospace;
+    background: #020617;
+    color: #22c55e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: #020617;
+    border: 2px solid #22c55e;
+    padding: 20px;
+    width: 360px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 20px #22c55e;
+}
+
+h1 {
+    color: #22c55e;
+    height: 40px;
+}
+
+.level {
+    margin: 10px 0;
+}
+
+button {
+    background: black;
+    color: #22c55e;
+    border: 1px solid #22c55e;
+    padding: 10px;
+    margin: 6px 0;
+    width: 100%;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+button:hover {
+    background: #22c55e;
+    color: black;
+}
+
+#cat {
+    font-size: 50px;
+    margin: 10px;
+    animation: typing 1s infinite alternate;
+}
+
+@keyframes typing {
+    from { transform: translateY(0); }
+    to { transform: translateY(-5px); }
+}
+
+.hidden {
+    display: none;
+}
+
+.lives {
+    color: red;
+    margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="title"></h1>
+
+    <div id="cat">🐱‍💻</div>
+
+    <div class="lives" id="lives"></div>
+    <div class="level" id="level"></div>
+
+    <h3 id="question"></h3>
+    <div id="answers"></div>
+
+    <h2 id="message"></h2>
+</div>
+
+<!-- SONIDOS -->
+<audio id="correctSound">
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_6d2c07a4c3.mp3">
+</audio>
+
+<audio id="wrongSound">
+  <source src="https://cdn.pixabay.com/audio/2022/03/10/audio_1c42bda9a2.mp3">
+</audio>
+
+<script>
+/* TITULO TYPING */
+const titleText = "TechLingo_Hacker";
+let i = 0;
+function typingTitle() {
+    if (i < titleText.length) {
+        document.getElementById("title").innerHTML += titleText.charAt(i);
+        i++;
+        setTimeout(typingTitle, 120);
+    }
+}
+typingTitle();
+
+/* JUEGO */
+const levels = [
+    {q:"Algorithm significa:", a:["Algoritmo","Servidor","Red"], c:0},
+    {q:"Software significa:", a:["Hardware","Software","Código"], c:1},
+    {q:"Database significa:", a:["Archivo","Base de datos","Sistema"], c:1},
+    {q:"Network significa:", a:["Red","Programa","Servidor"], c:0},
+    {q:"Server significa:", a:["Cliente","Servidor","Nube"], c:1},
+    {q:"Cloud Computing significa:", a:["Internet","Computación en la nube","Código"], c:1},
+    {q:"Operating System significa:", a:["Sistema operativo","Hardware","Programa"], c:0},
+    {q:"Debug significa:", a:["Guardar","Depurar","Ejecutar"], c:1},
+    {q:"Cybersecurity significa:", a:["Red","Software","Ciberseguridad"], c:2},
+    {q:"Artificial Intelligence significa:", a:["Algoritmo","Base de datos","Inteligencia artificial"], c:2}
+];
+
+let current = 0;
+let lives = 3;
+
+function loadLevel() {
+    document.getElementById("level").innerText = "Nivel " + (current + 1) + " / 10";
+    document.getElementById("lives").innerText = "❤️ Vidas: " + lives;
+    document.getElementById("question").innerText = levels[current].q;
+
+    const answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    levels[current].a.forEach((ans, i) => {
+        const btn = document.createElement("button");
+        btn.innerText = ans;
+        btn.onclick = () => checkAnswer(i);
+        answers.appendChild(btn);
+    });
+}
+
+function checkAnswer(i) {
+    if (i === levels[current].c) {
+        document.getElementById("correctSound").play();
+        current++;
+        if (current < levels.length) {
+            loadLevel();
+        } else {
+            endGame(true);
+        }
+    } else {
+        document.getElementById("wrongSound").play();
+        lives--;
+        if (lives <= 0) {
+            endGame(false);
+        } else {
+            alert("❌ Incorrecto. Te quedan " + lives + " vidas");
+            loadLevel();
+        }
+    }
+}
+
+function endGame(win) {
+    document.getElementById("answers").innerHTML = "";
+    document.getElementById("question").innerText = "";
+    document.getElementById("level").innerText = "";
+    document.getElementById("lives").innerText = "";
+
+    document.getElementById("message").innerText = win
+        ? "🎉 MISIÓN COMPLETADA, HACKER"
+        : "💀 GAME OVER";
+}
+
+loadLevel();
+</script>
+
+</body>
+</html>
